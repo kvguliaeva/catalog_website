@@ -2,7 +2,7 @@
 
 Публичный сайт студии и каталог сайтов-приглашений. React + TypeScript + Vite, полностью статическая сборка для GitHub Pages. Постоянный сервер, платные API и база данных не нужны.
 
-Новая версия находится в ветке `feature/winx-redesign`. Публичный сайт и настройки репозитория не изменялись. Исходники прежней версии вместе с незакоммиченными правками, существовавшими до редизайна, сохранены в `legacy/`; оригинальные изображения остались в `assets/`.
+Новая версия опубликована на https://kvguliaeva.github.io/catalog_website/. Production-код находится в `main`; разработка велась в `feature/winx-redesign`. Исходники прежней версии вместе с незакоммиченными правками, существовавшими до редизайна, сохранены в `legacy/`; оригинальные изображения остались в `assets/`.
 
 ## Локальный запуск
 
@@ -68,19 +68,22 @@ pnpm preview       # http://127.0.0.1:4173/catalog_website/
 
 ## Публикация на GitHub Pages
 
-Пока публикация **не выполнялась**. `.github/workflows/check.yml` только проверяет код и сохраняет `dist` как временный артефакт Actions, без прав на развёртывание.
+Сайт опубликован по адресу [kvguliaeva.github.io/catalog_website](https://kvguliaeva.github.io/catalog_website/). В Settings → Pages выбран источник **GitHub Actions**.
 
-После отдельного согласования:
+Рабочий workflow `.github/workflows/pages.yml` запускается после обновления `main` или вручную через Actions. Он устанавливает зависимости, выполняет тесты и production-сборку, проверяет внутренние ссылки и публикует только `dist/`. Исходные материалы, legacy и node_modules в опубликованный сайт не попадают.
 
-1. Просмотреть изменения в ветке и согласовать перенос в `main`.
-2. Скопировать `docs/pages-deploy.yml.example` в `.github/workflows/pages.yml`.
-3. В Settings → Pages выбрать источник GitHub Actions. Существующую схему публикации менять только при согласованном переходе.
-4. После утверждённого обновления `main` workflow установит зависимости, выполнит тесты, соберёт проект, проверит артефакт и опубликует только `dist/`.
-5. Проверить главную, `catalog/`, `designs/lilies/` по прямым ссылкам и после перезагрузки.
+Для следующего обновления:
 
-База `/catalog_website/` задана в `vite.config.ts`. Каждый маршрут соответствует реальному `index.html`, поэтому для обновления вложенной страницы не нужны серверные rewrite-правила или hash-маршрутизация.
+1. Внести и проверить изменения в рабочей ветке.
+2. После согласования перенести их в `main` и отправить в GitHub.
+3. Дождаться успешного workflow **Publish WINX to GitHub Pages**.
+4. Проверить главную, `catalog/`, `designs/lilies/` по прямым ссылкам и после обновления браузера.
 
-Подготовка совместимости основана на [документации Vite](https://vite.dev/guide/static-deploy.html#github-pages) и [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Технический workflow проверен локальной сборкой; запуск Actions и реальное развёртывание в этой задаче не выполнялись.
+`.github/workflows/check.yml` отдельно проверяет рабочую ветку и pull requests; этот workflow сам сайт не публикует. `docs/pages-deploy.yml.example` сохранён как исходный пример, рабочая версия находится в `.github/workflows/pages.yml`.
+
+База `/catalog_website/` задана в `vite.config.ts`. Каждый маршрут соответствует реальному `index.html`, поэтому обновление вложенной страницы не требует серверных rewrite-правил или hash-маршрутизации.
+
+Схема основана на [документации Vite](https://vite.dev/guide/static-deploy.html#github-pages) и [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Production-развёртывание и HTTP-доступность всех 39 обычных страниц проверены; отдельно собирается `404.html`.
 
 ## Другой хостинг или домен
 
