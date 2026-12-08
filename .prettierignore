@@ -1,0 +1,6 @@
+legacy/
+assets/
+dist/
+.generated/
+node_modules/
+pnpm-lock.yaml

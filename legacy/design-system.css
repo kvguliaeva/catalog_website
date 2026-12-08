@@ -1,0 +1,230 @@
+/* WINX Wedding Atelier — shared foundations.
+   Load before style.css and polish.css. Keep token definitions in this file. */
+
+@font-face {
+  font-family: "Lovelace";
+  src: url("assets/fonts/Lovelace-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caravan";
+  src: url("assets/fonts/Caravan.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette: source values supplied for the redesign. */
+  --color-brand: #481722;
+  --color-background: #faf7f2;
+  --color-surface: #e9e0d7;
+  --color-text: #241e1f;
+  --color-accent: #b29a7c;
+
+  /* Semantic roles and interaction states. Gold is a decorative accent on light. */
+  --color-brand-hover: #602b38;
+  --color-brand-active: #36111a;
+  --color-text-muted: #6c5c60;
+  --color-text-subtle: #725f64;
+  --color-text-inverse: var(--color-background);
+  --color-text-inverse-muted: var(--color-surface);
+  --color-line: rgb(72 23 34 / 18%);
+  --color-line-strong: rgb(72 23 34 / 36%);
+  --color-line-inverse: rgb(250 247 242 / 24%);
+  --color-hover: rgb(72 23 34 / 4%);
+  --color-selected: rgb(72 23 34 / 6%);
+  --color-hover-inverse: rgb(250 247 242 / 6%);
+  --color-overlay: rgb(36 30 31 / 48%);
+  --color-watermark: rgb(250 247 242 / 16%);
+  --color-watermark-subtle: rgb(250 247 242 / 3.5%);
+  --color-focus: var(--color-brand-hover);
+  --color-focus-inverse: var(--color-accent);
+
+  /* Local fonts. Caravan is reserved for occasional short decorative accents. */
+  --font-heading: "Lovelace", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-accent: "Caravan", "Lovelace", Georgia, serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-size-badge: 0.5625rem;
+  --font-size-micro: 0.625rem;
+  --font-size-ui: clamp(0.6875rem, 0.66rem + 0.1vw, 0.75rem);
+  --font-size-caption: 0.75rem;
+  --font-size-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --font-size-body: clamp(0.9375rem, 0.91rem + 0.1vw, 1rem);
+  --font-size-lead: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --font-size-hero: clamp(2.875rem, 4.7vw, 4.25rem);
+  --font-size-display: clamp(3rem, 7.6vw, 6.25rem);
+  --font-size-section: clamp(2.625rem, 4.6vw, 4rem);
+  --font-size-section-small: clamp(2.125rem, 3.8vw, 3rem);
+  --font-size-card: clamp(1.625rem, 2.3vw, 2rem);
+  --font-size-subheading: clamp(1.625rem, 2.4vw, 1.75rem);
+  --font-size-service: clamp(1.375rem, 2vw, 1.4375rem);
+  --font-size-dialog: clamp(2.25rem, 3.4vw, 2.5rem);
+  --font-size-contact: clamp(1.5rem, 7vw, 2rem);
+  --font-size-stat: clamp(2rem, 3.8vw, 2.875rem);
+  --font-size-step: clamp(2.375rem, 4vw, 3rem);
+  --font-size-faq: clamp(1.25rem, 2vw, 1.375rem);
+  --font-size-promise: clamp(1.25rem, 2vw, 1.3125rem);
+  --line-height-display: 1;
+  --line-height-heading: 1.05;
+  --line-height-card: 1.12;
+  --line-height-subheading: 1.2;
+  --line-height-ui: 1.5;
+  --line-height-body: 1.65;
+  --line-height-relaxed: 1.75;
+  --tracking-normal: 0;
+  --tracking-ui: 0.035em;
+  --tracking-label: 0.06em;
+  --tracking-eyebrow: 0.14em;
+
+  /* Spacing scale and fluid page rhythm. Optical offsets stay with compositions. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+  --space-11: 5rem;
+  --space-12: 6rem;
+  --space-section: clamp(4rem, 7vw, 6.5rem);
+  --space-section-compact: clamp(3rem, 5vw, 4.5rem);
+  --layout-container: 77.5rem;
+  --layout-gutter: 1.5rem;
+  --layout-catalog-gutter: 1.125rem;
+  --layout-dialog: 27.5rem;
+  --layout-dock: 28.75rem;
+  --layout-copy: 37.5rem;
+  --size-touch: 2.75rem;
+  --size-control: 3rem;
+  --size-header: 3.375rem;
+  --size-anchor-offset: 5.5rem;
+  --size-swatch: 0.9375rem;
+  --size-swatch-dialog: 1.375rem;
+  --size-icon: 2.625rem;
+
+  /* Fine rules, almost square controls, no ornamental shadows. */
+  --border-width: 1px;
+  --border-width-emphasis: 2px;
+  --border-default: var(--border-width) solid var(--color-line);
+  --border-inverse: var(--border-width) solid var(--color-line-inverse);
+  --radius-card: 0;
+  --radius-control: 2px;
+  --radius-round: 50%;
+  --shadow-none: none;
+  --focus-width: 2px;
+  --focus-offset: 5px;
+
+  /* Motion communicates a state change; reduced motion is handled below. */
+  --duration-fast: 180ms;
+  --duration-base: 240ms;
+  --duration-image: 500ms;
+  --duration-reveal: 800ms;
+  --duration-intro: 900ms;
+  --duration-marquee: 48s;
+  --ease-standard: ease;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-link-offset: 2px;
+  --motion-image-scale: 1.018;
+  --opacity-disabled: 0.45;
+  --z-header: 80;
+  --z-dock: 90;
+  --z-dialog: 100;
+  --z-skip-link: 400;
+
+  /* Compatibility aliases: existing selectors consume the same source of truth. */
+  --paper: var(--color-background);
+  --paper-warm: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-text-muted);
+  --soft: var(--color-text-subtle);
+  --accent: var(--color-brand);
+  --accent-dark: var(--color-brand-active);
+  --wine: var(--color-brand);
+  --wine-light: var(--color-brand-hover);
+  --ivory: var(--color-text-inverse);
+  --gold: var(--color-accent);
+  --rose: var(--color-brand);
+  --sage: var(--color-brand);
+  --line: var(--color-line);
+  --panel: var(--color-background);
+  --shadow: var(--shadow-none);
+  --serif: var(--font-heading);
+  --sans: var(--font-body);
+  --script: var(--font-accent);
+  --section-space: var(--space-section);
+  --compact-section-space: var(--space-section-compact);
+  --title-size: var(--font-size-section);
+  --card-title-size: var(--font-size-card);
+  --body-size: var(--font-size-body);
+  --ui-size: var(--font-size-ui);
+  --radius: var(--radius-control);
+  --ease-premium: var(--ease-editorial);
+}
+
+/* Existing composition breakpoints, with type decisions owned by the system. */
+@media (max-width: 1100px) {
+  :root { --font-size-hero: clamp(2.625rem, 5vw, 3.5rem); }
+}
+@media (max-width: 900px) {
+  :root { --font-size-hero: clamp(3rem, 8vw, 4.125rem); }
+}
+@media (max-width: 720px) {
+  :root {
+    --font-size-hero: clamp(1.6875rem, 8.5vw, 3.625rem);
+    --font-size-display: clamp(2.4375rem, 11vw, 3.75rem);
+    --font-size-section: clamp(2.375rem, 9.6vw, 3rem);
+    --font-size-stat: clamp(1.125rem, 5.3vw, 1.875rem);
+    --layout-gutter: 1.125rem;
+    --size-header: 3rem;
+  }
+}
+@media (max-width: 599px) {
+  :root { --font-size-card: 1.8125rem; }
+}
+
+/* Shared primitives; component appearance stays in polish.css. */
+html { color-scheme: light; }
+button, input, select, textarea { font-family: var(--font-body); }
+::selection { background: var(--color-brand); color: var(--color-text-inverse); }
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+:where(.hero, .nav, .faq, .footer, .studio, .editorial-statement) :where(a, button, summary):focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+:where(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+.text-script {
+  font-family: var(--font-accent);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-subheading);
+  letter-spacing: var(--tracking-normal);
+}

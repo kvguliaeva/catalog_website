@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Lovelace;
+  src: url("/fonts/Lovelace-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/Manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --porcelain: #fbf7f1;
+  --pale-blue: #dce7f2;
+  --cornflower: #5c83b7;
+  --slate: #405875;
+  --powder: #e8d8d3;
+  --background: var(--porcelain);
+  --text: var(--slate);
+  --accent: var(--cornflower);
+  --surface: var(--pale-blue);
+  --line: color-mix(in srgb, var(--slate) 22%, transparent);
+  --line-soft: color-mix(in srgb, var(--slate) 13%, transparent);
+  --font-heading: Lovelace, Georgia, serif;
+  --font-body: Manrope, Arial, sans-serif;
+  --container: 1380px;
+  --gutter: clamp(20px, 4.2vw, 80px);
+  --section-space: clamp(72px, 8vw, 128px);
+  --radius: 3px;
+  --transition: 180ms ease;
+  --focus: 3px solid var(--slate);
+}
